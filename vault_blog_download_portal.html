@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault — Welcome to the Vault</title>
+  <meta name="description" content="Official blog, release notes, install guide, and Android APK download portal for Vault." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Theme Design Tokens matching the Vault Android App */
+    :root {
+      --bg-page: #FAF7F8;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F4EDF0;
+      --border-subtle: #E8DCE1;
+      --text-primary: #1F1419;
+      --text-secondary: #68555E;
+      --accent-primary: #E11D48;
+      --accent-bright: #F43F5E;
+      --accent-glow: rgba(225, 29, 72, 0.14);
+      --nav-bg: rgba(250, 247, 248, 0.88);
+    }
+
+    html.dark {
+      --bg-page: #090608;
+      --bg-card: #140D11;
+      --bg-elevated: #1D1218;
+      --border-subtle: #2C1A22;
+      --text-primary: #F8F2F4;
+      --text-secondary: #A5949B;
+      --accent-primary: #E11D48;
+      --accent-bright: #F43F5E;
+      --accent-glow: rgba(136, 19, 55, 0.34);
+      --nav-bg: rgba(9, 6, 8, 0.86);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .surface-card-hover:hover {
+      border-color: rgba(244, 63, 94, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+    }
+
+    .border-theme {
+      border-color: var(--border-subtle);
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(600px circle at 50% -10%, var(--accent-glow), transparent 70%),
+        radial-gradient(360px circle at 85% 20%, rgba(225, 29, 72, 0.12), transparent 65%);
+    }
+
+    .nav-glass {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px -6px rgba(225, 29, 72, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 28px -6px rgba(244, 63, 94, 0.55);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(244, 63, 94, 0.5);
+      background-color: var(--bg-elevated);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Editorial Article Typography */
+    .article-body h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .article-body p {
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      font-size: 1rem;
+    }
+
+    .article-body ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 1.25rem;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .article-body ul li {
+      position: relative;
+      padding-left: 1.35rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .article-body ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #F43F5E;
+    }
+
+    .article-callout {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid #E11D48;
+      border-radius: 0.75rem;
+      padding: 1rem 1.15rem;
+      margin: 1.5rem 0;
+    }
+
+    .article-callout strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      font-size: 0.92rem;
+    }
+
+    .article-callout span {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 nav-glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-rose-500 to-rose-800 shadow-lg shadow-rose-900/30 transition-transform group-hover:scale-105">
+          <!-- Minimal geometric Vault emblem -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="4"></rect>
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 7v2M12 15v2M7 12h2M15 12h2"></path>
+          </svg>
+        </span>
+        <span class="font-bold text-lg tracking-tight">Vault</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Home</a>
+        <a href="#blog" data-route="blog" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Blog</a>
+        <a href="#guide" data-route="guide" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Guide</a>
+        <a href="#download" data-route="download" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition-colors">Download</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="p-2.5 rounded-xl surface-card hover:border-rose-500/40 transition-colors"
+          aria-label="Toggle dark or light theme"
+          title="Toggle theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#download" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold btn-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Get App</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-xl surface-card"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <svg id="menu-open-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <svg id="menu-close-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-theme px-4 py-3 space-y-1">
+      <a href="#home" data-route="home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">Home</a>
+      <a href="#blog" data-route="blog" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">Blog</a>
+      <a href="#guide" data-route="guide" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">Guide</a>
+      <a href="#download" data-route="download" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium">Download</a>
+    </div>
+  </header>
+
+  <!-- Main Dynamic View Container -->
+  <main id="app-root" class="flex-1 w-full"></main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-theme mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg flex items-center justify-center bg-gradient-to-br from-rose-500 to-rose-800">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="4"></rect>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </span>
+        <div>
+          <p class="font-semibold text-sm leading-tight">Vault</p>
+          <p class="text-xs text-muted">Welcome to the Vault</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm text-muted">
+        <a href="#home" class="hover:text-rose-400 transition-colors">Home</a>
+        <a href="#blog" class="hover:text-rose-400 transition-colors">Blog</a>
+        <a href="#guide" class="hover:text-rose-400 transition-colors">Install Guide</a>
+        <a href="#download" class="hover:text-rose-400 transition-colors">Download</a>
+      </div>
+
+      <p class="text-xs text-muted">&copy; 2026 Vault</p>
+    </div>
+  </footer>
+
+  <!-- Custom Modal (Shown when APP_CONFIG.apkUrl is empty) -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="surface-card rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-rose-400 transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <h3 id="modal-title" class="text-lg font-bold mb-2">APK Link Not Set Yet</h3>
+      <p id="modal-message" class="text-sm text-muted leading-relaxed mb-4">
+        Paste your GitHub Releases or direct Android APK download URL into <code class="px-1.5 py-0.5 rounded surface-elevated text-rose-400 font-mono text-xs">APP_CONFIG.apkUrl</code> at the top of <code class="px-1.5 py-0.5 rounded surface-elevated text-rose-400 font-mono text-xs">index.html</code>, then push to Vercel.
+      </p>
+      <div class="surface-elevated rounded-xl p-3 mb-5 font-mono text-xs text-muted overflow-x-auto">
+        apkUrl: "https://github.com/your-org/vault/releases/latest/download/vault.apk"
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="modal-ok-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold btn-primary">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-medium shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. APP_CONFIG — Edit these values before deploying updates to Vercel
+    // =========================================================================
+    const APP_CONFIG = {
+      appName: "Vault",
+      tagline: "Welcome to the Vault",
+      latestVersion: "1.0.0",
+      versionCode: 1,
+      releaseDate: "22 Dec 2026",
+      minAndroid: "Android 8.0+",
+      apkSize: "Update size here",
+      apkUrl: "", // Paste your GitHub Releases or direct APK URL here
+      sha256: "Optional SHA-256 checksum"
+    };
+
+    // =========================================================================
+    // 2. VERSION_HISTORY — Add new release entries at the top of this array
+    // =========================================================================
+    const VERSION_HISTORY = [
+      {
+        version: "1.0.0",
+        versionCode: 1,
+        date: "22 Dec 2026",
+        label: "Latest Release",
+        summary: "Initial official release of Vault with profiles, free photo galleries, private member collections, per-profile chat, and multilingual AI voice calls.",
+        changes: [
+          "Clean obsidian-plum and crimson-rose interface with dark and light modes.",
+          "Connect tab featuring curated profiles with real photos and bio details.",
+          "Free normal photo galleries viewable full-screen without waiting.",
+          "Protected private video collections with streamlined member access.",
+          "Direct per-profile chat threads wired cleanly to dedicated profile views.",
+          "Multilingual AI voice calls supporting Auto Match, Telugu, English, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, and more.",
+          "Built-in UPI payment QR flow with smooth status updates."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. BLOG_POSTS — Add or edit editorial articles right here
+    // =========================================================================
+    const BLOG_POSTS = [
+      {
+        id: "vault-v1-0-0-official-release",
+        title: "Vault v1.0.0 Official Release — What's New",
+        category: "Releases",
+        date: "22 Dec 2026",
+        readTime: "3 min read",
+        coverAccent: "from-rose-600/35 via-rose-900/30 to-transparent",
+        excerpt: "Introducing the first official Android build of Vault: refined branding, profile discovery, free photo galleries, private collections, and multilingual voice calls.",
+        sections: [
+          {
+            type: "p",
+            text: "Welcome to the Vault. Version 1.0.0 brings together every core experience into a fast, cohesive Android app wrapped in a refined obsidian-plum and crimson-rose design."
+          },
+          {
+            type: "h2",
+            text: "Highlights in v1.0.0"
+          },
+          {
+            type: "ul",
+            items: [
+              "Connect tab with clean profile cards showing profile photos, city, languages, and bio details.",
+              "Free photo galleries that open smoothly in full-screen right inside each profile.",
+              "Private member video collections separated neatly from public photo galleries.",
+              "Per-profile direct chat threads so every conversation stays organized under the right profile.",
+              "Multilingual AI voice calling with an expanded language selector and smooth on-device speech playback."
+            ]
+          },
+          {
+            type: "callout",
+            title: "Stay Updated",
+            text: "Future app releases will be published directly on this site's Download page alongside clear changelogs so you can always review what changed before updating."
+          },
+          {
+            type: "h2",
+            text: "Designed for Clarity and Speed"
+          },
+          {
+            type: "p",
+            text: "Both dark and light themes use balanced contrast and rounded surfaces designed for comfortable browsing on mobile screens of every size. Startup recovery and clearer loading states keep navigation responsive even on slower mobile connections."
+          }
+        ]
+      },
+      {
+        id: "how-to-install-and-update-vault-apk",
+        title: "How to Download, Install & Update Vault APK on Android",
+        category: "Guides",
+        date: "20 Dec 2026",
+        readTime: "4 min read",
+        coverAccent: "from-fuchsia-700/30 via-rose-900/25 to-transparent",
+        excerpt: "A step-by-step walkthrough for installing the official Vault APK on Android and updating future versions smoothly without losing your app data.",
+        sections: [
+          {
+            type: "p",
+            text: "Installing Vault directly via the official APK takes less than a minute. Follow these steps for your first install or whenever a newer version is released."
+          },
+          {
+            type: "h2",
+            text: "First-Time Installation"
+          },
+          {
+            type: "ul",
+            items: [
+              "Open the Download page on this site and tap the Download APK button to save the latest installer.",
+              "When the download finishes, tap the file from your notification shade or Downloads folder.",
+              "If Android asks for permission, tap Settings and enable Allow from this source for your browser.",
+              "Return to the prompt and tap Install. Once complete, open Vault and sign in."
+            ]
+          },
+          {
+            type: "callout",
+            title: "Important Tip for Updates",
+            text: "When a newer version arrives, download the new APK and install it directly over your existing app. Do not uninstall the old version first—installing over it preserves your sign-in session and local preferences."
+          },
+          {
+            type: "h2",
+            text: "Checking Your Installed Version"
+          },
+          {
+            type: "p",
+            text: "You can always compare your installed version against the Latest Release card on the Download page. Each release also includes a concise changelog summarizing new features and fixes."
+          }
+        ]
+      },
+      {
+        id: "multilingual-voice-calls-languages-setup",
+        title: "Multilingual Voice Calls: Supported Languages & Setup Tips",
+        category: "Features",
+        date: "18 Dec 2026",
+        readTime: "3 min read",
+        coverAccent: "from-rose-500/30 via-pink-900/25 to-transparent",
+        excerpt: "Explore how Vault's voice call language selector works across Auto Match, Telugu, English, Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, and more.",
+        sections: [
+          {
+            type: "p",
+            text: "Natural conversations feel best in the language you are most comfortable speaking. Vault's voice call screen includes a flexible language picker built on standard BCP-47 locale tags."
+          },
+          {
+            type: "h2",
+            text: "Supported Languages"
+          },
+          {
+            type: "ul",
+            items: [
+              "Auto (Match User) — automatically adapts to your spoken language.",
+              "Indian Languages: Telugu, English (India), Hindi, Tamil, Kannada, Malayalam, Marathi, Bengali, Gujarati, Punjabi, Odia, and Urdu.",
+              "International Languages: Spanish, French, and Arabic."
+            ]
+          },
+          {
+            type: "h2",
+            text: "Getting Clear Voice Output on Android"
+          },
+          {
+            type: "p",
+            text: "Vault uses your Android device's built-in Speech Recognizer and Text-to-Speech engine. If a selected language voice pack is not yet installed on your phone, the app gracefully falls back to your default voice and provides a quick shortcut to install the missing voice pack."
+          },
+          {
+            type: "callout",
+            title: "Quick Audio Tip",
+            text: "For the clearest speech recognition, use a quiet environment or wired/Bluetooth earphones and speak in short natural sentences."
+          }
+        ]
+      },
+      {
+        id: "free-photos-vs-private-collections",
+        title: "Free Photos vs Private Collections: How Vault Organizes Content",
+        category: "Guides",
+        date: "15 Dec 2026",
+        readTime: "3 min read",
+        coverAccent: "from-rose-700/35 via-purple-900/25 to-transparent",
+        excerpt: "Understand the difference between open profile photo galleries and private member video collections inside Vault.",
+        sections: [
+          {
+            type: "p",
+            text: "Every profile inside Vault is structured so you can browse freely before deciding what you want to explore further. Media is cleanly separated into two sections."
+          },
+          {
+            type: "h2",
+            text: "Normal Photos (Free)"
+          },
+          {
+            type: "p",
+            text: "Normal photos are displayed in a responsive grid directly on each profile detail screen. Anyone browsing the Connect tab can tap a photo to view it full-screen right away with no payment required."
+          },
+          {
+            type: "h2",
+            text: "Private Videos (Member Access)"
+          },
+          {
+            type: "p",
+            text: "Private video collections are stored separately behind authenticated, time-limited playback links rather than public URLs. Members with active access can stream private videos directly inside the app's secure viewer."
+          },
+          {
+            type: "callout",
+            title: "Clean Empty States",
+            text: "If a profile has not uploaded photos or private videos yet, Vault displays a simple status message rather than placeholder content."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. App State & Helper Utilities
+    // =========================================================================
+    const state = {
+      blogCategory: "All",
+      blogSearch: "",
+      openFaqIndex: 0
+    };
+
+    const FAQS = [
+      {
+        q: "Do I need to uninstall the old Vault app before updating?",
+        a: "No. Download the latest APK from the Download page and install it directly over your existing Vault app. Keeping the same installation preserves your account session and local settings."
+      },
+      {
+        q: "Why does Android ask for 'Install unknown apps' permission?",
+        a: "Android displays this standard security prompt for any APK downloaded outside an app store. You only need to allow it for your browser once, and you can turn it back off afterward."
+      },
+      {
+        q: "How can I verify the APK file?",
+        a: "Whenever a SHA-256 checksum is published in the Download card, you can copy it and compare it against your downloaded APK using any Android checksum utility."
+      },
+      {
+        q: "Which Android version is required to run Vault?",
+        a: `Vault requires ${APP_CONFIG.minAndroid} with an active internet connection for profile media, chat, and voice calling.`
+      }
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    function openModal() {
+      document.getElementById("info-modal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("info-modal").classList.add("hidden");
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(successMsg || "Copied to clipboard");
+      } catch (e) {
+        showToast("Could not copy text");
+      }
+    }
+
+    function handleApkDownload() {
+      const url = (APP_CONFIG.apkUrl || "").trim();
+      if (!url || url === "#") {
+        openModal();
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`Starting ${APP_CONFIG.appName} v${APP_CONFIG.latestVersion} download...`);
+    }
+
+    // =========================================================================
+    // 5. Theme Toggle (Dark Default + Light Mode)
+    // =========================================================================
+    function applyTheme(isDark) {
+      const root = document.documentElement;
+      const sun = document.getElementById("icon-sun");
+      const moon = document.getElementById("icon-moon");
+      if (isDark) {
+        root.classList.add("dark");
+        sun.classList.remove("hidden");
+        moon.classList.add("hidden");
+      } else {
+        root.classList.remove("dark");
+        sun.classList.add("hidden");
+        moon.classList.remove("hidden");
+      }
+      try {
+        localStorage.setItem("vault-theme", isDark ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("vault-theme");
+      } catch (e) {}
+      applyTheme(saved !== "light");
+    }
+
+    // =========================================================================
+    // 6. View Renderers
+    // =========================================================================
+    function renderCategoryBadge(category) {
+      const styles = {
+        Releases: "bg-rose-500/15 text-rose-400 border-rose-500/25",
+        Guides: "bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/25",
+        Features: "bg-pink-500/15 text-pink-400 border-pink-500/25"
+      };
+      const cls = styles[category] || "bg-rose-500/15 text-rose-400 border-rose-500/25";
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${cls}">${escapeHtml(category)}</span>`;
+    }
+
+    function renderBlogCard(post) {
+      return `
+        <article class="surface-card surface-card-hover rounded-2xl overflow-hidden flex flex-col cursor-pointer group" onclick="window.location.hash='#post/${escapeHtml(post.id)}'">
+          <div class="h-28 bg-gradient-to-br ${escapeHtml(post.coverAccent)} border-b border-theme p-5 flex items-end justify-between">
+            ${renderCategoryBadge(post.category)}
+            <span class="text-xs text-muted font-medium">${escapeHtml(post.readTime)}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <p class="text-xs text-muted mb-2">${escapeHtml(post.date)}</p>
+            <h3 class="text-base font-bold leading-snug mb-2 group-hover:text-rose-400 transition-colors">
+              ${escapeHtml(post.title)}
+            </h3>
+            <p class="text-sm text-muted leading-relaxed flex-1 mb-4">
+              ${escapeHtml(post.excerpt)}
+            </p>
+            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-500 group-hover:gap-2.5 transition-all">
+              Read article
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeView() {
+      const features = [
+        {
+          title: "Profile Discovery & Free Photos",
+          desc: "Browse Connect profiles with real uploaded avatars, bios, and free full-screen photo galleries.",
+          icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`
+        },
+        {
+          title: "Private Collections",
+          desc: "Dedicated private video collections stored separately with protected member-only playback.",
+          icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`
+        },
+        {
+          title: "Per-Profile Direct Chat",
+          desc: "Clean chat threads linked to each individual profile so your conversations always stay organized.",
+          icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`
+        },
+        {
+          title: "Multilingual Voice Calls",
+          desc: "AI-powered voice calls with Auto Match, Telugu, English, Hindi, Tamil, Kannada, Malayalam, and more.",
+          icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`
+        }
+      ];
+
+      return `
+        <div class="fade-in">
+          <!-- Hero Section -->
+          <section class="hero-glow border-b border-theme">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20 text-center">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full surface-card text-xs font-semibold text-rose-400 mb-6">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                <span>Official Android Release &bull; v${escapeHtml(APP_CONFIG.latestVersion)}</span>
+              </div>
+              <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight mb-5">
+                ${escapeHtml(APP_CONFIG.tagline)}
+              </h1>
+              <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed mb-9">
+                Connect profiles, free photo galleries, private member videos, direct chat, and multilingual AI voice calls—all in one sleek Android experience.
+              </p>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a href="#download" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold btn-primary">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download APK (v${escapeHtml(APP_CONFIG.latestVersion)})</span>
+                </a>
+                <a href="#blog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold btn-secondary">
+                  <span>Read Updates</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Clean Latest Release Info Bar -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
+            <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-xl grid grid-cols-2 md:grid-cols-4 gap-5 items-center">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-muted font-medium mb-1">Latest Version</p>
+                <p class="font-bold text-base">v${escapeHtml(APP_CONFIG.latestVersion)}</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-muted font-medium mb-1">Release Date</p>
+                <p class="font-bold text-base">${escapeHtml(APP_CONFIG.releaseDate)}</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-muted font-medium mb-1">Compatibility</p>
+                <p class="font-bold text-base">${escapeHtml(APP_CONFIG.minAndroid)}</p>
+              </div>
+              <div class="flex md:justify-end">
+                <a href="#download" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-500 hover:text-rose-400 transition-colors">
+                  View Changelog
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- What's Inside Vault -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-rose-500 mb-2">Features</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">What's Inside Vault</h2>
+              </div>
+              <a href="#guide" class="text-sm font-medium text-muted hover:text-rose-400 transition-colors">See how to install &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${features.map(f => `
+                <div class="surface-card surface-card-hover rounded-2xl p-6">
+                  <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center mb-4">
+                    ${f.icon}
+                  </div>
+                  <h3 class="font-bold text-base mb-2">${escapeHtml(f.title)}</h3>
+                  <p class="text-sm text-muted leading-relaxed">${escapeHtml(f.desc)}</p>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- Latest Blog & Updates -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-widest text-rose-500 mb-2">Journal</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Latest Blog &amp; Updates</h2>
+              </div>
+              <a href="#blog" class="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-500 hover:text-rose-400 transition-colors">
+                Browse all articles
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${BLOG_POSTS.slice(0, 4).map(renderBlogCard).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBlogView() {
+      const categories = ["All", "Releases", "Guides", "Features"];
+      const query = state.blogSearch.trim().toLowerCase();
+      const filtered = BLOG_POSTS.filter(post => {
+        const matchesCat = state.blogCategory === "All" || post.category === state.blogCategory;
+        const matchesSearch =
+          !query ||
+          post.title.toLowerCase().includes(query) ||
+          post.excerpt.toLowerCase().includes(query) ||
+          post.category.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 fade-in">
+          <div class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-rose-500 mb-2">Blog</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Updates, Guides &amp; Release Notes</h1>
+            <p class="text-muted max-w-2xl">Everything new in Vault—official release announcements, Android setup walkthroughs, and feature guides.</p>
+          </div>
+
+          <!-- Filter Chips & Search -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div class="flex flex-wrap items-center gap-2">
+              ${categories.map(cat => {
+                const active = state.blogCategory === cat;
+                return `
+                  <button
+                    type="button"
+                    data-cat="${escapeHtml(cat)}"
+                    class="cat-chip px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+                      active
+                        ? "bg-rose-600 text-white shadow-md shadow-rose-900/30"
+                        : "surface-card text-muted hover:text-rose-400"
+                    }"
+                  >${escapeHtml(cat)}</button>
+                `;
+              }).join("")}
+            </div>
+            <div class="relative w-full md:w-72">
+              <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="blog-search-input"
+                type="search"
+                value="${escapeHtml(state.blogSearch)}"
+                placeholder="Search articles..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl surface-card text-sm focus:outline-none focus:border-rose-500 transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Posts Grid -->
+          ${filtered.length > 0
+            ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">${filtered.map(renderBlogCard).join("")}</div>`
+            : `<div class="surface-card rounded-2xl p-12 text-center">
+                 <p class="font-semibold text-base mb-1">No matching articles found</p>
+                 <p class="text-sm text-muted mb-4">Try clearing your search or selecting another category.</p>
+                 <button type="button" id="reset-filters-btn" class="px-4 py-2 rounded-xl text-sm font-semibold btn-secondary">Reset Filters</button>
+               </div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderArticleView(postId) {
+      const idx = BLOG_POSTS.findIndex(p => p.id === postId);
+      if (idx === -1) {
+        return `
+          <div class="max-w-3xl mx-auto px-4 sm:px-6 pt-20 text-center fade-in">
+            <h1 class="text-2xl font-bold mb-3">Article not found</h1>
+            <p class="text-muted mb-6">The article you're looking for may have been moved or renamed.</p>
+            <a href="#blog" class="inline-flex px-5 py-2.5 rounded-xl text-sm font-semibold btn-primary">Back to Blog</a>
+          </div>
+        `;
+      }
+
+      const post = BLOG_POSTS[idx];
+      const prevPost = idx > 0 ? BLOG_POSTS[idx - 1] : null;
+      const nextPost = idx < BLOG_POSTS.length - 1 ? BLOG_POSTS[idx + 1] : null;
+
+      const bodyHtml = post.sections.map(sec => {
+        if (sec.type === "h2") return `<h2>${escapeHtml(sec.text)}</h2>`;
+        if (sec.type === "p") return `<p>${escapeHtml(sec.text)}</p>`;
+        if (sec.type === "ul") {
+          return `<ul>${sec.items.map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`;
+        }
+        if (sec.type === "callout") {
+          return `<div class="article-callout"><strong>${escapeHtml(sec.title)}</strong><span>${escapeHtml(sec.text)}</span></div>`;
+        }
+        return "";
+      }).join("");
+
+      return `
+        <article class="max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 fade-in">
+          <a href="#blog" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-rose-400 transition-colors mb-6">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Blog
+          </a>
+
+          <!-- Decorative Cover Header -->
+          <div class="surface-card rounded-2xl overflow-hidden mb-8">
+            <div class="p-7 sm:p-10 bg-gradient-to-br ${escapeHtml(post.coverAccent)}">
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                ${renderCategoryBadge(post.category)}
+                <span class="text-xs text-muted">${escapeHtml(post.date)}</span>
+                <span class="text-xs text-muted">&bull;</span>
+                <span class="text-xs text-muted">${escapeHtml(post.readTime)}</span>
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                ${escapeHtml(post.title)}
+              </h1>
+            </div>
+          </div>
+
+          <!-- Article Body -->
+          <div class="article-body">
+            ${bodyHtml}
+          </div>
+
+          <!-- Previous / Next Navigation -->
+          <div class="border-t border-theme mt-12 pt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${prevPost ? `
+              <a href="#post/${escapeHtml(prevPost.id)}" class="surface-card surface-card-hover rounded-2xl p-5 block">
+                <p class="text-xs text-muted mb-1">&larr; Previous Article</p>
+                <p class="font-semibold text-sm leading-snug">${escapeHtml(prevPost.title)}</p>
+              </a>
+            ` : `<div></div>`}
+            ${nextPost ? `
+              <a href="#post/${escapeHtml(nextPost.id)}" class="surface-card surface-card-hover rounded-2xl p-5 block sm:text-right">
+                <p class="text-xs text-muted mb-1">Next Article &rarr;</p>
+                <p class="font-semibold text-sm leading-snug">${escapeHtml(nextPost.title)}</p>
+              </a>
+            ` : `<div></div>`}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderGuideView() {
+      const steps = [
+        {
+          num: "01",
+          title: "Download the latest APK",
+          desc: `Open the Download page and tap Download APK (v${APP_CONFIG.latestVersion}) to save the official installer file to your Android phone.`
+        },
+        {
+          num: "02",
+          title: "Allow installation from your browser",
+          desc: "Tap the downloaded APK file. If Android asks for permission, tap Settings and turn on Allow from this source for your browser."
+        },
+        {
+          num: "03",
+          title: "Install or update without uninstalling",
+          desc: "Tap Install (or Update if you already have Vault). Installing directly over the existing version keeps your login session and preferences intact."
+        },
+        {
+          num: "04",
+          title: "Check version notes",
+          desc: "Visit the Download page anytime to compare your installed version against the latest release and review what changed."
+        }
+      ];
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 fade-in">
+          <div class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-rose-500 mb-2">Install Guide</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">How to Install &amp; Update Vault</h1>
+            <p class="text-muted max-w-2xl">Follow these four quick steps to set up Vault on Android or update smoothly whenever a new release arrives.</p>
+          </div>
+
+          <div class="space-y-4 mb-8">
+            ${steps.map(s => `
+              <div class="surface-card rounded-2xl p-6 flex items-start gap-5">
+                <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-500 font-extrabold text-sm flex items-center justify-center shrink-0">
+                  ${escapeHtml(s.num)}
+                </div>
+                <div>
+                  <h2 class="text-lg font-bold mb-1.5">${escapeHtml(s.title)}</h2>
+                  <p class="text-sm text-muted leading-relaxed">${escapeHtml(s.desc)}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <!-- Helpful Callout -->
+          <div class="article-callout mb-12">
+            <strong>Keep Your Existing App Data When Updating</strong>
+            <span>Always install a newer Vault APK directly over your existing app. Avoid uninstalling first—as long as the release uses the same package name and signing key, Android upgrades it seamlessly without clearing your session.</span>
+          </div>
+
+          <!-- Collapsible FAQ Accordion -->
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight mb-5">Frequently Asked Questions</h2>
+            <div class="space-y-3">
+              ${FAQS.map((item, i) => {
+                const isOpen = state.openFaqIndex === i;
+                return `
+                  <div class="surface-card rounded-2xl overflow-hidden">
+                    <button
+                      type="button"
+                      data-faq="${i}"
+                      class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base hover:text-rose-400 transition-colors"
+                      aria-expanded="${isOpen}"
+                    >
+                      <span>${escapeHtml(item.q)}</span>
+                      <svg class="w-4 h-4 shrink-0 text-muted transition-transform ${isOpen ? "rotate-180 text-rose-500" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="${isOpen ? "block" : "hidden"} px-6 pb-5 text-sm text-muted leading-relaxed border-t border-theme pt-3.5">
+                      ${escapeHtml(item.a)}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDownloadView() {
+      const hasSha = APP_CONFIG.sha256 && APP_CONFIG.sha256.trim().length > 0;
+      const isApkSet = Boolean((APP_CONFIG.apkUrl || "").trim());
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 fade-in">
+          <div class="mb-10">
+            <p class="text-xs font-semibold uppercase tracking-widest text-rose-500 mb-2">Download</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">Download Vault for Android</h1>
+            <p class="text-muted max-w-2xl">Always grab the latest official APK release right here, along with full version notes.</p>
+          </div>
+
+          <!-- Dedicated APK Release Card -->
+          <div class="surface-card rounded-2xl p-6 sm:p-8 shadow-xl mb-12 relative overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-br from-rose-600/10 via-transparent to-transparent"></div>
+            <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25 text-xs font-bold">
+                    v${escapeHtml(APP_CONFIG.latestVersion)}
+                  </span>
+                  <span class="text-xs text-muted font-medium">Released ${escapeHtml(APP_CONFIG.releaseDate)}</span>
+                  <span class="text-xs text-muted">&bull;</span>
+                  <span class="text-xs text-muted font-medium">${escapeHtml(APP_CONFIG.minAndroid)}</span>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">${escapeHtml(APP_CONFIG.appName)} Android APK</h2>
+                <p class="text-sm text-muted">
+                  Size: <span class="font-medium text-rose-400/90">${escapeHtml(APP_CONFIG.apkSize)}</span>
+                  ${!isApkSet ? ` &bull; <span class="text-muted">Direct link ready to configure in APP_CONFIG.apkUrl</span>` : ""}
+                </p>
+              </div>
+              <button id="download-apk-btn" type="button" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold btn-primary shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download APK</span>
+              </button>
+            </div>
+
+            ${hasSha ? `
+              <div class="relative mt-6 pt-5 border-t border-theme flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-xs uppercase tracking-wider text-muted font-semibold mb-1">SHA-256 Checksum</p>
+                  <p class="font-mono text-xs text-muted truncate">${escapeHtml(APP_CONFIG.sha256)}</p>
+                </div>
+                <button id="copy-sha-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold btn-secondary shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy SHA-256
+                </button>
+              </div>
+            ` : ""}
+          </div>
+
+          <!-- Changelog / Version History Timeline -->
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight mb-6">Version History</h2>
+            <div class="space-y-5">
+              ${VERSION_HISTORY.map((rel, i) => `
+                <div class="surface-card rounded-2xl p-6 relative">
+                  <div class="flex flex-wrap items-center gap-3 mb-2">
+                    <span class="text-lg font-extrabold">v${escapeHtml(rel.version)}</span>
+                    ${i === 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 text-xs font-semibold">${escapeHtml(rel.label || "Latest")}</span>` : ""}
+                    <span class="text-xs text-muted">${escapeHtml(rel.date)}</span>
+                  </div>
+                  <p class="text-sm text-muted leading-relaxed mb-4">${escapeHtml(rel.summary)}</p>
+                  <ul class="space-y-2">
+                    ${rel.changes.map(c => `
+                      <li class="flex items-start gap-2.5 text-sm text-muted">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                        <span>${escapeHtml(c)}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. Router & Event Binding
+    // =========================================================================
+    function updateActiveNav(route) {
+      const normalized = route === "post" ? "blog" : route;
+      document.querySelectorAll(".nav-link, .mobile-nav-link").forEach(el => {
+        const isMatch = el.getAttribute("data-route") === normalized;
+        if (isMatch) {
+          el.classList.add("text-rose-500", "bg-rose-500/10");
+          el.classList.remove("text-muted");
+        } else {
+          el.classList.remove("text-rose-500", "bg-rose-500/10");
+          el.classList.add("text-muted");
+        }
+      });
+    }
+
+    function bindViewEvents(route) {
+      if (route === "blog") {
+        document.querySelectorAll(".cat-chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.blogCategory = btn.getAttribute("data-cat");
+            renderRoute();
+          });
+        });
+
+        const searchInput = document.getElementById("blog-search-input");
+        if (searchInput) {
+          searchInput.addEventListener("input", (e) => {
+            state.blogSearch = e.target.value;
+            const pos = e.target.selectionStart;
+            renderRoute();
+            const nextInput = document.getElementById("blog-search-input");
+            if (nextInput) {
+              nextInput.focus();
+              try { nextInput.setSelectionRange(pos, pos); } catch (err) {}
+            }
+          });
+        }
+
+        const resetBtn = document.getElementById("reset-filters-btn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.blogCategory = "All";
+            state.blogSearch = "";
+            renderRoute();
+          });
+        }
+      }
+
+      if (route === "guide") {
+        document.querySelectorAll(".faq-toggle").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-faq"));
+            state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+            renderRoute();
+          });
+        });
+      }
+
+      if (route === "download") {
+        const dlBtn = document.getElementById("download-apk-btn");
+        if (dlBtn) dlBtn.addEventListener("click", handleApkDownload);
+
+        const copyBtn = document.getElementById("copy-sha-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            copyText(APP_CONFIG.sha256, "SHA-256 checksum copied");
+          });
+        }
+      }
+    }
+
+    function renderRoute(scrollToTop = false) {
+      const rawHash = (window.location.hash || "#home").replace(/^#/, "");
+      const parts = rawHash.split("/");
+      const route = parts[0] || "home";
+      const root = document.getElementById("app-root");
+
+      if (route === "home") {
+        root.innerHTML = renderHomeView();
+      } else if (route === "blog") {
+        root.innerHTML = renderBlogView();
+      } else if (route === "post") {
+        root.innerHTML = renderArticleView(parts.slice(1).join("/"));
+      } else if (route === "guide") {
+        root.innerHTML = renderGuideView();
+      } else if (route === "download") {
+        root.innerHTML = renderDownloadView();
+      } else {
+        root.innerHTML = renderHomeView();
+      }
+
+      updateActiveNav(route);
+      bindViewEvents(route);
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
+    // Close mobile menu helper
+    function setMobileMenuOpen(open) {
+      const menu = document.getElementById("mobile-menu");
+      const openIcon = document.getElementById("menu-open-icon");
+      const closeIcon = document.getElementById("menu-close-icon");
+      const btn = document.getElementById("mobile-menu-btn");
+      menu.classList.toggle("hidden", !open);
+      openIcon.classList.toggle("hidden", open);
+      closeIcon.classList.toggle("hidden", !open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+
+    // Bootstrap
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        applyTheme(!document.documentElement.classList.contains("dark"));
+      });
+
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        const menu = document.getElementById("mobile-menu");
+        setMobileMenuOpen(menu.classList.contains("hidden"));
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach(link => {
+        link.addEventListener("click", () => setMobileMenuOpen(false));
+      });
+
+      document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+      document.getElementById("modal-ok-btn").addEventListener("click", closeModal);
+      document.getElementById("info-modal").addEventListener("click", (e) => {
+        if (e.target.id === "info-modal") closeModal();
+      });
+
+      window.addEventListener("hashchange", () => {
+        setMobileMenuOpen(false);
+        renderRoute(true);
+      });
+
+      renderRoute(false);
+    });
+  </script>
+</body>
+</html>
